@@ -26,7 +26,8 @@ jobs:
           node --check auth.js
           node --check config.js
           mkdir -p _site
-          cp index.html auth.js config.js manifest.webmanifest sw.js icon.png _site/
+          cp index.html auth.js config.js manifest.webmanifest sw.js _site/
+          if [ -f icon.png ]; then cp icon.png _site/; else python3 -c 'import struct,zlib; w=512; h=512; chunk=lambda t,d:struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff); raw=b"".join(b"\x00"+b"".join(bytes((24,105,66)) if 70<y<420 and abs(x-256)<(y-50)*0.55 else bytes((133,45,57)) for x in range(w)) for y in range(h)); open("_site/icon.png","wb").write(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b""))'; fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
